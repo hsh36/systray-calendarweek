@@ -16,12 +16,12 @@ Das Tray-Icon zeigt die **Wochennummer direkt als Zahl** – kein Hovern nötig.
 ## Voraussetzungen
 
 - Windows 10/11
-- **.NET 8 Desktop Runtime** (für den Build: .NET 8 SDK)
+- **.NET 10 Desktop Runtime** (für den Build: .NET 10 SDK)
 
 Prüfen mit:
 
 ```powershell
-dotnet --list-runtimes    # Microsoft.WindowsDesktop.App 8.x muss dabei sein
+dotnet --list-runtimes    # Microsoft.WindowsDesktop.App 10.x muss dabei sein
 ```
 
 ## Build
@@ -34,7 +34,7 @@ dotnet publish -c Release
 Das Ergebnis ist eine einzelne Datei – alle Einstellungen (Single-File, win-x64, framework-abhängig) stehen bereits in der `.csproj`:
 
 ```
-bin\Release\net8.0-windows\win-x64\publish\calendarweek.exe
+bin\Release\net10.0-windows\win-x64\publish\calendarweek.exe
 ```
 
 Diese EXE ist frei kopierbar, z. B. nach `C:\Tools\calendarweek.exe`.
@@ -115,12 +115,12 @@ Es werden keine weiteren Dateien, Ordner oder Registry-Schlüssel angelegt.
 
 | | |
 |---|---|
-| **Sprache** | C# / .NET 8 (`net8.0-windows`) |
+| **Sprache** | C# / .NET 10 (`net10.0-windows`) |
 | **UI** | WinForms + NotifyIcon |
 | **Größe** | 188 KB (Single-File, framework-abhängig) |
 | **RAM** | ~7 MB Arbeitssatz im Leerlauf |
 | **Startzeit** | ~0,4 s bis das Icon steht |
-| **Abhängigkeiten** | nur die .NET 8 Desktop Runtime |
+| **Abhängigkeiten** | nur die .NET 10 Desktop Runtime |
 
 ### Quellcode-Struktur
 
@@ -172,7 +172,7 @@ Die Beispiele mit abweichendem Jahr zeigen, warum `GetCalendarWeekYear()` nötig
 
 ## Fehlerbehandlung
 
-**Programm startet nicht:** Von der Kommandozeile starten und auf Meldungen achten. Meist fehlt die .NET 8 Desktop Runtime (`dotnet --list-runtimes`).
+**Programm startet nicht:** Von der Kommandozeile starten und auf Meldungen achten. Meist fehlt die .NET 10 Desktop Runtime (`dotnet --list-runtimes`).
 
 **Icon erscheint nicht:** Siehe Hinweis zum Überlauf-Menü oben. Läuft der Prozess? `Get-Process calendarweek`
 
@@ -197,6 +197,6 @@ MIT
 
 ---
 
-**Version:** 1.0
+**Version:** 1.1
 **Letzte Aktualisierung:** 2026-09-02
-**Technologie:** C# + .NET 8 + WinForms
+**Technologie:** C# + .NET 10 + WinForms
